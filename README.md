@@ -70,7 +70,7 @@ The full explanation is on the [website](https://lordparliamentar.github.io/rpxp
 
 - **No tracking and no analytics.** The extension makes no outside calls. The only exception is a sound link the GM chooses to paste in.
 - The XP data lives in your Owlbear room under one key (`net.parliamentar.rpxp/state`). Only the GM writes it.
-- A typical party, its settings and the 10-step undo history take about 2 KB of the room's shared storage (about 16 KB for all extensions together). RPXP never lets itself pass about 4 KB; if it gets close, it forgets its oldest undo steps first.
+- **Light on the room:** a typical party, with its settings and the 10-step undo history, takes **only about 2 KB** of the room's shared storage (about 16 KB for all extensions together). Even a very large table is held to a 4 KB ceiling; if it gets close, RPXP forgets its oldest undo steps first.
 - "Only their own character" is a display choice, not a secret: other extensions in the room could still read the numbers.
 - Volume, mute and the click-outside setting are kept in each person's own browser.
 
@@ -80,7 +80,7 @@ The version number appears in the GM panel's header, at the bottom of Settings, 
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.2.0 | 9 Dec 2026 | ⓘ info tip and full explanation box; much smaller undo history (RPXP now stays under about 4 KB of room storage); the extension's web address now shows the web page. |
+| 0.2.0 | 9 Dec 2026 | ⓘ info tip and full explanation box; much smaller undo history (a typical party now uses about 2 KB of room storage); the extension's web address now shows the web page. |
 | 0.1.9 | 9 Dec 2026 | Death screen in capitals; the "sounds are off" notice closes itself once you choose. |
 | 0.1.8 | 9 Dec 2026 | Gold star icon in the extension list. |
 | 0.1.7 | 9 Dec 2026 | Death screen and Level Drain use the Cormorant SC font. |
