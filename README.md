@@ -19,7 +19,7 @@ Only the GM needs to do this.
    https://lordparliamentar.github.io/rpxp/manifest.json
    ```
 3. Open your game room, then the **room menu** → **Extensions**, and switch on **RPXP Tracker**.
-4. Click the **gold star** in the toolbar. As players join, you'll be asked whether to add them.
+4. In the toolbar, click the **star icon**. As players join, you'll be asked whether to add them.
 
 **About sounds:** browsers won't play sound until you've clicked on the page. The first time the panel opens each session, everyone clicks **Turn on sounds** (or **Leave muted**).
 
