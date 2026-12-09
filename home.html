@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPXP Tracker · Role-play XP for Owlbear Rodeo</title>
+<meta name="description" content="RPXP Tracker is a free Owlbear Rodeo extension for GMs: award role-play XP scaled by level, share combat and milestone XP, and show the whole table live pop-ups, sounds and level-up fanfares.">
+<meta property="og:title" content="RPXP Tracker for Owlbear Rodeo">
+<meta property="og:description" content="Reward great role-play with XP, scaled by level, and let the whole table see it happen. Free, no tracking.">
+<meta property="og:image" content="https://lordparliamentar.github.io/rpxp/img/scene-levelup.jpg">
+<meta property="og:url" content="https://lordparliamentar.github.io/rpxp/home.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="gallery-icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--parch:#f8f4e3;--parch2:#efe6cc;--card:#fffaf0;--brown:#3e2723;--brown2:#2a1a16;--gold:#daa520;--gold2:#8b6b15;--goldhi:#f3d27a;--red:#8b0000;--muted:#5d4037}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 Lora,Georgia,serif;color:var(--brown);background:var(--parch)}
+a{color:var(--red)}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+img{max-width:100%}
+
+/* hero */
+header{position:relative;color:var(--parch);overflow:hidden;
+ background:radial-gradient(ellipse at 18% 20%,rgba(139,107,21,.35),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(0,0,0,.5),transparent 60%),linear-gradient(135deg,#4e332c,var(--brown) 50%,var(--brown2))}
+header::after{content:"";position:absolute;inset:14px;border:2px solid rgba(218,165,32,.45);border-radius:14px;pointer-events:none}
+.hero{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;padding-top:96px;padding-bottom:84px}
+.hero .logo{width:86px;height:86px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.hero h1{font-size:82px;letter-spacing:1px;margin:8px 0 8px;background:linear-gradient(180deg,#fbe7a6,var(--gold) 55%,#a87c1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-size:24px;line-height:1.35;margin:0 0 14px}
+.hero .tag b{color:var(--goldhi);font-weight:600}
+.hero .by{font-style:italic;color:#e8cf8a;margin-bottom:24px;font-size:17px}
+.hero .by a{color:var(--goldhi)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chips span{font-size:14px;border:1px solid rgba(218,165,32,.6);border-radius:999px;padding:3px 12px;color:#f3e3b0;background:rgba(0,0,0,.2)}
+.btn{display:inline-block;font:700 17px Lora,serif;text-decoration:none;padding:12px 24px;border-radius:8px;margin:0 10px 10px 0;cursor:pointer;border:0}
+.btn.gold{background:linear-gradient(180deg,#f0c94e,var(--gold));color:var(--brown);box-shadow:0 3px 0 var(--gold2)}
+.btn.line{border:1.5px solid var(--gold);color:var(--parch);background:rgba(0,0,0,.25)}
+.btn.red{background:linear-gradient(180deg,#8B2727,#2D0000);color:#fff;box-shadow:0 3px 0 #1a0000}
+.hero .shot{width:100%;border-radius:10px;border:3px solid var(--gold2);box-shadow:0 30px 60px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+
+/* sections */
+section{padding:76px 0}
+section.alt{background:var(--parch2)}
+section.dark{background:var(--brown);color:var(--parch)}
+h2{font-size:42px;color:var(--brown);text-align:center;margin-bottom:12px}
+section.dark h2{color:var(--goldhi)}
+.lede{text-align:center;color:var(--muted);font-size:20px;max-width:760px;margin:0 auto 46px}
+section.dark .lede{color:#e8dcc0}
+.rule{width:120px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 18px;border:0}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:28px 24px 22px;position:relative;box-shadow:0 4px 14px rgba(62,39,35,.08)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-19px;left:22px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#8B2727,#2D0000);color:var(--parch);font:20px/38px "IM Fell English SC",serif;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.3);border:2px solid var(--gold)}
+.step h3{font-size:23px;margin:6px 0 8px}
+.step p{margin:0;font-size:17px}
+
+.feature{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:center;margin:0 0 84px}
+.feature:last-child{margin-bottom:0}
+.feature.flip .text{order:2}
+.feature h3{font-size:30px;margin-bottom:10px}
+.feature p{margin:0 0 10px}
+.feature ul{padding-left:22px;margin:10px 0 0}
+.feature li{margin:5px 0}
+.shotbox{display:flex;gap:18px;align-items:flex-start;justify-content:center}
+.shotbox img,.pic{border-radius:10px;box-shadow:0 16px 36px rgba(62,39,35,.35);display:block}
+.panelshot{width:300px;border:2px solid var(--gold2)}
+.panelshot.sm{width:260px}
+.pic{width:100%}
+.stack{display:flex;flex-direction:column;gap:16px;align-items:center}
+.stack .pic.card{max-width:420px}
+.kicker{font:15px "IM Fell English SC",serif;letter-spacing:.06em;color:var(--gold2);text-transform:none;margin-bottom:4px;display:block}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:10px;box-shadow:0 8px 22px rgba(62,39,35,.15)}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:7px;display:block;background:#222}
+.gallery img.contain{object-fit:contain;background:#a9c6e2}
+.gallery figcaption{padding:10px 4px 2px;font-size:16px}
+.gallery figcaption b{font-family:"IM Fell English SC",serif;font-weight:400;font-size:20px;display:block}
+
+/* scaling */
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.scale p{margin:0 0 12px}
+.why{display:inline-flex;align-items:center;gap:8px;font:700 16px Lora,serif;background:var(--brown);color:var(--goldhi);border:1px solid var(--gold);border-radius:8px;padding:9px 16px;cursor:pointer}
+.whylink{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;font:inherit;color:var(--red);text-decoration:underline;cursor:pointer}
+.whylink .i{display:inline-flex;width:17px;height:17px;flex:none;border:1.5px solid currentColor;border-radius:50%;align-items:center;justify-content:center;font:italic 700 11px Georgia,serif;text-decoration:none}
+.whylink:hover{text-decoration:none}
+.hero .whylink{color:var(--goldhi);font-size:16px;margin-top:6px}
+.why .i{display:inline-flex;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;align-items:center;justify-content:center;font:italic 700 13px Georgia,serif}
+.bars{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:22px 24px 16px;box-shadow:0 8px 22px rgba(62,39,35,.12)}
+.bars h3{font-size:22px;margin-bottom:4px}
+.bars .note{font-size:14px;color:var(--muted);margin:0 0 14px}
+.barrow{display:grid;grid-template-columns:72px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.barrow .track{height:18px;background:#eadfc2;border-radius:9px;overflow:hidden}
+.barrow .fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#8B2727,#2D0000)}
+.barrow b{text-align:right}
+.barrow.combat .fill{background:linear-gradient(90deg,#2e7d32,#1b5e20)}
+.notscaled{margin-top:14px;padding-top:12px;border-top:1px dashed var(--gold2);font-size:15px}
+
+table.cats{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--gold);border-radius:12px;overflow:hidden;font-size:16px}
+table.cats th{background:var(--brown);color:var(--goldhi);font:400 17px "IM Fell English SC",serif;text-align:left;padding:11px 14px}
+table.cats td{padding:10px 14px;border-top:1px solid #ecdcb4;vertical-align:middle}
+table.cats td.n,table.cats th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.cats .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:8px}
+table.cats .reasons{font-size:14px;color:var(--muted)}
+table.cats td:first-child{white-space:nowrap}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:26px 28px}
+section.dark .box{background:rgba(255,255,255,.05);border-color:rgba(218,165,32,.6)}
+.box h3{font-size:28px;margin-bottom:8px}
+section.dark .box h3{color:var(--goldhi)}
+.box ul{margin:0;padding-left:22px}
+.box li{margin:7px 0}
+
+.install{max-width:800px;margin:0 auto}
+.install ol{padding-left:26px}
+.install li{margin:10px 0}
+.url{display:flex;gap:10px;align-items:stretch;margin:12px 0 4px;flex-wrap:wrap}
+.url code{flex:1;min-width:240px;padding:12px 14px;background:var(--card);border:1px dashed var(--gold2);border-radius:8px;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.url button{font:700 16px Lora,serif;border:0;border-radius:8px;background:var(--brown);color:var(--goldhi);padding:0 18px;min-height:46px;cursor:pointer}
+.small{font-size:15px;color:var(--muted)}
+.callout{background:#fff4d6;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:8px;padding:12px 16px;margin:18px 0 0;font-size:16px}
+
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:0 18px;margin:0 0 12px}
+.faq summary{cursor:pointer;padding:14px 0;font:20px "IM Fell English SC",serif;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";display:inline-block;width:22px;color:var(--gold2);font-family:Lora,serif;font-weight:700}
+.faq details[open] summary::before{content:"–"}
+.faq details p{margin:0 0 14px}
+
+footer{background:var(--brown2);color:#e8dcc0;text-align:center;padding:42px 20px;font-size:16px}
+footer a{color:var(--goldhi)}
+footer .ver{display:inline-block;border:1px solid rgba(218,165,32,.6);border-radius:999px;padding:3px 14px;margin-bottom:12px;color:var(--goldhi)}
+footer p{margin:6px 0}
+
+/* scaling pop-up */
+dialog{border:6px solid var(--gold2);border-radius:12px;padding:0;max-width:760px;width:calc(100% - 32px);background:var(--parch);color:var(--brown);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+dialog .in{padding:34px 36px 26px;max-height:82vh;overflow-y:auto}
+dialog h2{font-size:32px;margin-bottom:14px}
+dialog h3{font-size:24px;margin:18px 0 6px}
+dialog p{margin:0 0 12px;font-size:17px}
+dialog ul{margin:0 0 12px;padding-left:22px;font-size:17px}
+dialog .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:30px;line-height:1;color:var(--brown);cursor:pointer;padding:6px}
+dialog .x:hover{color:var(--red)}
+dialog .got{display:block;margin:20px auto 0;font:20px "IM Fell English SC",serif;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 26px;cursor:pointer}
+
+@media (max-width:900px){
+ .hero,.feature,.scale,.two{grid-template-columns:1fr}
+ .feature.flip .text{order:0}
+ .hero{padding-top:64px;padding-bottom:56px;gap:34px}
+ .hero h1{font-size:56px}
+ .hero .logo{width:62px;height:62px}
+ .hero .tag{font-size:20px}
+ header::after{inset:9px}
+ h2{font-size:32px}
+ .lede{font-size:18px}
+ body{font-size:17px}
+ .steps,.gallery{grid-template-columns:1fr;gap:30px}
+ .feature{gap:28px;margin-bottom:64px}
+ .feature h3{font-size:26px}
+ .panelshot{width:46%}
+ .panelshot.sm{width:46%}
+ section{padding:58px 0}
+ .wrap{padding:0 20px}
+ dialog .in{padding:28px 22px 22px}
+ dialog h2{font-size:26px;padding-right:20px}
+ table.cats .reasons{display:none}
+ table.cats{font-size:15px} table.cats th,table.cats td{padding:9px 8px}
+}
+@media (max-width:560px){ .shotbox{flex-direction:column;align-items:center} .panelshot,.panelshot.sm{width:82%} .hero h1{font-size:48px} }
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap hero">
+  <div>
+   <img class="logo" src="gallery-icon.svg" alt="">
+   <h1>RPXP Tracker</h1>
+   <p class="tag">Reward great <b>role-play</b> with XP, <b>scaled by level</b>, and let the whole table see it happen, live in Owlbear Rodeo.</p>
+   <div class="by">A free extension by Lord Parliamentar · the Owlbear version of <a href="https://parliamentar.net/rpxp/">Parliamentar's Role-playing XP Tracker</a></div>
+   <div class="chips"><span>Free</span><span>No tracking</span><span>No tokens needed</span><span>D&amp;D 5e · 4e · 3.5 · custom</span></div>
+   <a class="btn gold" href="#install">Add it to Owlbear</a>
+   <a class="btn line" href="#tour">See it in action</a>
+   <div><button type="button" class="whylink" data-open="whyDlg"><span class="i">i</span>Why is role-play XP scaled by level?</button></div>
+  </div>
+  <img class="shot" src="img/scene-levelup.jpg" alt="The Level Up! fanfare: gold rays, confetti and the words Level Up! Kael has reached Level 4, shown over an Owlbear Rodeo scene">
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <h2>Reward the role-play, not just the fights</h2>
+  <hr class="rule">
+  <p class="lede">Combat hands out XP all by itself. A brilliant speech, a hard choice true to a character's flaw, or a quiet in-character moment usually earns nothing. RPXP Tracker gives you seven one-click awards for role-play, sized to each character's level, and shows every award to the whole table as it happens.</p>
+  <div class="steps">
+   <div class="step"><h3>Award with one click</h3><p>Open a character, press Incidental, Standard, Pivotal or anything between. The XP is already scaled for their level (<button type="button" class="whylink" data-open="whyDlg"><span class="i">i</span>why?</button>). Add a reason if you like.</p></div>
+   <div class="step"><h3>The whole table sees it</h3><p>A small pop-up and a chime tell everyone who earned what, and why. Victories, level-ups and even deaths get their own big moments.</p></div>
+   <div class="step"><h3>Level up when the story's ready</h3><p>The tracker knows the level tables, but it never spoils a scene. It tells you quietly, and you announce the level-up when the moment is right.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="tour">
+ <div class="wrap">
+  <h2>A look inside</h2>
+  <hr class="rule">
+  <p class="lede">Everything lives behind the gold star in your Owlbear toolbar. These are real screenshots from a game room.</p>
+
+  <div class="feature">
+   <div class="text">
+    <span class="kicker">For the GM</span>
+    <h3>Seven kinds of role-play, one click each</h3>
+    <p>Each character gets a card with their level, XP and a progress bar. Press <b>Award</b> and the seven role-play buttons open, from Incidental to Pivotal, with the XP already worked out for that character's level. <button type="button" class="whylink" data-open="whyDlg"><span class="i">i</span>Why scale it?</button></p>
+    <ul>
+     <li>Hover a button to see example moments that fit it.</li>
+     <li>Gold <b>Level up</b> and black <b>Death</b> sit in their own row, so neither gets pressed by accident.</li>
+     <li>Fix a total quietly with the pencil: no pop-up for players.</li>
+    </ul>
+   </div>
+   <div class="shotbox">
+    <img class="panelshot" src="img/gm-panel.png" alt="The GM panel with four characters, their levels, XP and progress bars">
+    <img class="panelshot" src="img/gm-panel-award.png" alt="Rook's award buttons open: Incidental +40, Minor +80, Standard +120, Moderate +200, Substantial +280, Major +400, Pivotal +600">
+   </div>
+  </div>
+
+  <div class="feature flip">
+   <div class="text">
+    <span class="kicker">Say why</span>
+    <h3>Every award can tell the story</h3>
+    <p>The little arrow beside each button lists the three reasons from the original tracker, such as <i>Character Embodiment</i>, <i>Meaningful Skill Use</i> or <i>Ideal Upheld</i>. Pick one, write your own, or skip it.</p>
+    <p>Players then see exactly what they were rewarded for, which is the best encouragement there is to do it again.</p>
+   </div>
+   <div class="stack">
+    <img class="panelshot" src="img/gm-award-reasons.png" alt="The Standard role-play reasons list: Character Embodiment, Meaningful Skill Use, Ideal Upheld, and a box to write your own">
+    <img class="pic card" src="img/award.png" alt="Pop-up: Brenna Ashvale +250 XP, Major role-play">
+   </div>
+  </div>
+
+  <div class="feature">
+   <div class="text">
+    <span class="kicker">No spoilers</span>
+    <h3>Level-ups wait for the right moment</h3>
+    <p>When a character crosses a level, only you hear about it. A small card asks whether to announce it now or later, and their card shows a gold <b>Ready</b> badge until you do.</p>
+    <p>Players keep seeing their old level until then. Announce it after the long rest, at the end of the session, or straight away. Then the screen fills with gold rays, confetti and a fanfare.</p>
+   </div>
+   <div class="stack">
+    <img class="pic card" src="img/level-reached.png" alt="GM-only card: Level reached. Kael has enough XP for Level 4. Announce now or Later">
+    <img class="panelshot sm" src="img/gm-ready.png" alt="Kael's card with a gold Ready: Level 4 badge and a gold Level up! button">
+   </div>
+  </div>
+
+  <div class="feature flip">
+   <div class="text">
+    <span class="kicker">After the battle</span>
+    <h3>Victory! Combat and milestone XP, shared</h3>
+    <p>Type the total, tick who was there and press <b>Share XP</b>. It's split equally, rounded down and <b>not scaled</b> (<button type="button" class="whylink" data-open="whyDlg"><span class="i">i</span>why only role-play?</button>), exactly like the original tracker. Everyone sees a Victory card with each name popping in, plus confetti and a fanfare.</p>
+   </div>
+   <img class="pic" src="img/scene-victory.jpg" alt="The Victory! card over a sea and cliffs scene: 2,400 XP earned by the party, each of four characters +600">
+  </div>
+
+  <div class="feature">
+   <div class="text">
+    <span class="kicker">When things go badly</span>
+    <h3>Level Drain and the death screen</h3>
+    <p>Type a negative total and the button turns into <b>Drain XP</b>: a darker card for curses and level-draining horrors. When a hero falls, the death screen fades in slowly, all capitals, red on black.</p>
+    <p>Pets, familiars and beloved NPCs can have their moment too. Press <b>NPC died…</b> and type any name. Nothing is saved.</p>
+   </div>
+   <div class="stack">
+    <img class="pic" src="img/drain.jpg" alt="The Level Drain card: minus 800 XP drained from the party, minus 200 each">
+    <img class="pic" src="img/death.jpg" alt="Black death screen with red letters: SIR ALDOUS FAIRWEATHER DIED">
+   </div>
+  </div>
+
+  <div class="feature flip">
+   <div class="text">
+    <span class="kicker">Mistakes happen</span>
+    <h3>Undo up to ten steps</h3>
+    <p>Pressed the wrong button? <b>Undo</b> takes back the last ten changes. If players already saw the award, they get a small, quiet Correction card that fades in a couple of seconds. Nobody needs to stop the game.</p>
+   </div>
+   <img class="pic card" src="img/correction.png" alt="Small Correction card: Test Hero −105 XP" style="max-width:520px;margin:0 auto">
+  </div>
+
+  <div class="feature">
+   <div class="text">
+    <span class="kicker">For the players</span>
+    <h3>Everyone can watch their progress</h3>
+    <p>Players open the same star and see the party's levels and XP, with their own character outlined in gold and how far they are from the next level. You can show the whole party, or only each player's own character.</p>
+    <p>When a player is added, or comes back next session, they get a small welcome card of their own.</p>
+   </div>
+   <div class="stack">
+    <img class="panelshot" src="img/player-panel.png" alt="The player panel: Party Experience, with Rook outlined in gold and XP needed for the next level for each character">
+    <img class="pic card" src="img/welcome.png" alt="Welcome card: Added to the RPXP tracker, Test Hero, Level 7, 23,410 XP">
+   </div>
+  </div>
+
+  <div class="feature flip">
+   <div class="text">
+    <span class="kicker">No tokens needed</span>
+    <h3>Players are added from who's in the room</h3>
+    <p>Many scenes have no tokens at all, so the tracker goes by who is in the room. When a new player arrives you get a small card asking whether to add them, starting at a level or at an exact XP total. They're recognised automatically next time.</p>
+    <p>You can also add a character with no player linked, or tell it not to ask about spectators.</p>
+   </div>
+   <img class="panelshot" src="img/settings-4.png" alt="Settings: players see everyone's XP or only their own, welcome card and join prompt switches, don't-ask list, export, import and erase">
+  </div>
+
+  <div class="feature">
+   <div class="text">
+    <span class="kicker">Your table, your way</span>
+    <h3>Sounds, timing and level tables</h3>
+    <ul>
+     <li><b>17 built-in sounds</b>, from a soft chime to a death knell, or paste a link to your own MP3.</li>
+     <li>Set how long each pop-up stays on screen, and switch any sound off.</li>
+     <li><b>Test</b> any pop-up on your own screen, or on everyone's, using made-up names.</li>
+     <li>Level tables for D&amp;D 5e, 4e and 3.5 built in, or make your own.</li>
+     <li>Back up or move everything with Export and Import.</li>
+    </ul>
+   </div>
+   <div class="shotbox">
+    <img class="panelshot" src="img/settings-2.png" alt="Settings: each pop-up has a time-on-screen slider, a Test button and a sound picker">
+    <img class="panelshot" src="img/settings-1.png" alt="Settings: level-up table for D&D 5th edition, sounds on or off, and Test only on my screen or on everyone's screen">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Moments the whole table sees</h2>
+  <hr class="rule">
+  <p class="lede">Every pop-up is see-through, closes by itself and never blocks play. Each one has its own time on screen, its own sound and an off switch.</p>
+  <div class="gallery">
+   <figure><img class="contain" src="img/award.png" alt="Role-play award pop-up"><figcaption><b>Role-play award</b>Who earned it, how much and why.</figcaption></figure>
+   <figure><img src="img/victory.jpg" alt="Victory card"><figcaption><b>Victory</b>Combat or milestone XP, name by name, with confetti.</figcaption></figure>
+   <figure><img src="img/levelup.jpg" alt="Level Up fanfare"><figcaption><b>Level Up</b>The big one, when you're ready to announce it.</figcaption></figure>
+   <figure><img src="img/drain.jpg" alt="Level Drain card"><figcaption><b>Level Drain</b>For curses, wights and other unpleasantness.</figcaption></figure>
+   <figure><img src="img/death.jpg" alt="Death screen"><figcaption><b>Death screen</b>For heroes, and for the NPCs they loved.</figcaption></figure>
+   <figure><img class="contain" src="img/welcome.png" alt="Player welcome card"><figcaption><b>Welcome &amp; correction</b>Small and quick, so nobody stops playing.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="scaling">
+ <div class="wrap">
+  <h2>Why is role-play XP scaled?</h2>
+  <hr class="rule">
+  <div class="scale">
+   <div>
+    <p>Role-play awards grow with the character. A level 1 character earns <b>10%</b> of a category's base XP, rising to <b>100% at level 10</b> and <b>200% (double) at level 20</b>.</p>
+    <p>A fixed award would be huge at level 1 and barely noticed at level 20. Scaling keeps good role-play meaningful all campaign long, the same way the monsters grow from goblins to dragons. The aim is for players to earn roughly <b>10% to 20%</b> of their levelling XP from role-play.</p>
+    <p>In the story, the same moment teaches a seasoned hero more than a raw recruit: they've learned how to notice, absorb and use what life throws at them.</p>
+    <p><b>Combat and milestone XP is never scaled.</b> It's shared exactly as you enter it.</p>
+    <p>Inside the extension, GMs and players can hover or tap the little <b>ⓘ</b> for a quick reminder, and open the full explanation right there in Owlbear.</p>
+    <button class="why" type="button" data-open="whyDlg"><span class="i">i</span> Read the full explanation</button>
+   </div>
+   <div class="bars" aria-label="Standard role-play award at different levels">
+    <h3>Standard role-play (base 150 XP)</h3>
+    <p class="note">What one award is worth at each level</p>
+    <div class="barrow"><span>Level 1</span><div class="track"><div class="fill" style="width:5%"></div></div><b>15</b></div>
+    <div class="barrow"><span>Level 5</span><div class="track"><div class="fill" style="width:25%"></div></div><b>75</b></div>
+    <div class="barrow"><span>Level 10</span><div class="track"><div class="fill" style="width:50%"></div></div><b>150</b></div>
+    <div class="barrow"><span>Level 15</span><div class="track"><div class="fill" style="width:75%"></div></div><b>225</b></div>
+    <div class="barrow"><span>Level 20</span><div class="track"><div class="fill" style="width:100%"></div></div><b>300</b></div>
+    <div class="notscaled">The formula: <b>base XP × level ÷ 10</b>, rounded. Levels above 20 (D&amp;D 4e) stay at double.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>The seven kinds of role-play</h2>
+  <hr class="rule">
+  <p class="lede">The same categories, reasons and base values as the original tracker, now with the scaling done for you. <button type="button" class="whylink" data-open="whyDlg"><span class="i">i</span>Why scaled?</button></p>
+  <div class="tablewrap">
+  <table class="cats">
+   <thead><tr><th>Category</th><th class="n">Base</th><th class="n">Lv 1</th><th class="n">Lv 5</th><th class="n">Lv 10</th><th class="n">Lv 20</th><th>Reasons</th></tr></thead>
+   <tbody>
+    <tr><td><span class="sw" style="background:#8B2727"></span>Incidental</td><td class="n">50</td><td class="n">5</td><td class="n">25</td><td class="n">50</td><td class="n">100</td><td class="reasons">Character Details Expressed · In-Character Comment · Mannerism Display</td></tr>
+    <tr><td><span class="sw" style="background:#8B0000"></span>Minor</td><td class="n">100</td><td class="n">10</td><td class="n">50</td><td class="n">100</td><td class="n">200</td><td class="reasons">Brief Interaction · Creative Skill Use · Authentic Reaction</td></tr>
+    <tr><td><span class="sw" style="background:#7A0000"></span>Standard</td><td class="n">150</td><td class="n">15</td><td class="n">75</td><td class="n">150</td><td class="n">300</td><td class="reasons">Character Embodiment · Meaningful Skill Use · Ideal Upheld</td></tr>
+    <tr><td><span class="sw" style="background:#600000"></span>Moderate</td><td class="n">250</td><td class="n">25</td><td class="n">125</td><td class="n">250</td><td class="n">500</td><td class="reasons">Scene Influence · Backstory Integration · Resourceful Action</td></tr>
+    <tr><td><span class="sw" style="background:#4F0000"></span>Substantial</td><td class="n">350</td><td class="n">35</td><td class="n">175</td><td class="n">350</td><td class="n">700</td><td class="reasons">Character Defining Choice · Complex Social Navigation · Flaw or Bond Focus</td></tr>
+    <tr><td><span class="sw" style="background:#3E0000"></span>Major</td><td class="n">500</td><td class="n">50</td><td class="n">250</td><td class="n">500</td><td class="n">1,000</td><td class="reasons">Key Objective Achieved · Conflict De-escalated · Major Narrative Impact</td></tr>
+    <tr><td><span class="sw" style="background:#2D0000"></span>Pivotal</td><td class="n">750</td><td class="n">75</td><td class="n">375</td><td class="n">750</td><td class="n">1,500</td><td class="reasons">Campaign Direction Shift · Profound Character Arc · Legendary Moment Created</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="small" style="text-align:center;margin-top:16px">Full descriptions and examples for every category are on the <a href="https://parliamentar.net/rpxp/">original web tracker</a>.</p>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="wrap">
+  <h2>Good for the whole table</h2>
+  <hr class="rule">
+  <div class="two">
+   <div class="box">
+    <h3>For GMs</h3>
+    <ul>
+     <li>Reward role-play in one click, without stopping to do sums.</li>
+     <li>No more switching to another browser tab mid-scene.</li>
+     <li>Level-ups land when the story is ready, not in the middle of a fight.</li>
+     <li>Combat, milestone, role-play and drains all in one place.</li>
+     <li>Undo, quiet edits and backups, so mistakes cost nothing.</li>
+     <li>Works in scenes with no tokens at all.</li>
+    </ul>
+   </div>
+   <div class="box">
+    <h3>For players</h3>
+    <ul>
+     <li>See what you were rewarded for, the moment it happens.</li>
+     <li>Know exactly how far you are from your next level.</li>
+     <li>Big, shared moments for victories and level-ups.</li>
+     <li>Quiet players' good moments get noticed too.</li>
+     <li>Nothing to install: it appears for everyone in the room.</li>
+     <li>Your own volume and mute, on your own computer.</li>
+     <li>Tap the ⓘ to see why role-play XP is scaled.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="install">
+ <div class="wrap install">
+  <h2>Add it to your room</h2>
+  <hr class="rule">
+  <p class="lede">Takes about a minute. Only the GM needs to do this.</p>
+  <ol>
+   <li>In Owlbear Rodeo, open your <b>profile menu</b> (top right) → <b>Extensions</b> → <b>Add Custom Extension</b>.</li>
+   <li>Paste this link and press <b>Add</b>:
+    <div class="url"><code id="mf">https://lordparliamentar.github.io/rpxp/manifest.json</code><button type="button" id="copy">Copy</button></div>
+   </li>
+   <li>Open your game room, then the <b>room menu</b> → <b>Extensions</b>, and switch on <b>RPXP Tracker</b>.</li>
+   <li>Click the <b>gold star</b> in the toolbar. As players join, you'll be asked whether to add them.</li>
+  </ol>
+  <div class="callout"><b>About sounds:</b> browsers won't play sound until you've clicked on the page, so the first time the panel opens each session, everyone clicks <b>Turn on sounds</b> (or <b>Leave muted</b>). Players are reminded until they choose.</div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <h2>Questions</h2>
+  <hr class="rule">
+  <div class="faq">
+   <details><summary>Does it cost anything?</summary><p>No. RPXP Tracker is free, with no ads, accounts or paid extras.</p></details>
+   <details><summary>Why is role-play XP scaled, but combat XP isn't?</summary><p>So a good role-play moment is worth about the same share of a level at level 2 as at level 18, while combat and milestone XP already grows with the monsters you fight. <button type="button" class="whylink" data-open="whyDlg"><span class="i">i</span>Read the full explanation</button></p></details>
+   <details><summary>Does it track me or my players?</summary><p>No. There are no analytics and no outside calls. The XP data lives in your Owlbear room, under one small key, and only the GM can change it. The only thing the extension ever loads from elsewhere is a sound link you choose to paste in yourself.</p></details>
+   <details><summary>Is it polite to other extensions?</summary><p>Yes. Owlbear rooms have a small shared storage space. A typical party, its settings and the 10-step undo history take about 2 KB. RPXP never lets itself pass about 4 KB (a quarter of the room's space); if it ever gets close, it forgets its oldest undo steps first.</p></details>
+   <details><summary>Do my players need to install anything?</summary><p>No. Once the GM switches it on in the room, everyone in that room gets it.</p></details>
+   <details><summary>Which game systems does it support?</summary><p>D&amp;D 5th edition (2014 and 2024), 4th edition and 3.5 / 3rd edition level tables are built in. For anything else, choose Custom and type your own levels and XP totals. The role-play award sizes are tuned for 5e-style numbers.</p></details>
+   <details><summary>Can players see each other's XP?</summary><p>By default, yes: everyone sees the party. The GM can switch to "only their own character". That's a display choice, not a secret: other extensions in the room could still read the numbers.</p></details>
+   <details><summary>Can I move my campaign to another room?</summary><p>Yes. Settings → Back up or move → Export, then Import in the new room. Characters, settings and player links all come across.</p></details>
+   <details><summary>Is there still a website version?</summary><p>Yes. <a href="https://parliamentar.net/rpxp/">Parliamentar's Role-playing XP Tracker</a> still works in any browser, for tables that don't play on Owlbear.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="ver">Version <span id="ver">0.1.9</span></div>
+ <p><a href="https://github.com/LordParliamentar/rpxp/releases">What's new (release notes)</a> · <a href="https://github.com/LordParliamentar/rpxp">Source on GitHub</a> · <a href="https://github.com/LordParliamentar/rpxp/issues">Report a bug</a></p>
+ <p>Made by Lord Parliamentar · free D&amp;D aids at <a href="https://parliamentar.net/">parliamentar.net</a> · <a href="https://ko-fi.com/parliamentar">Buy me a pint of Mead 🍺</a></p>
+ <p class="small" style="color:#bfae90">RPXP Tracker is a community extension and isn't affiliated with Owlbear Rodeo.</p>
+</footer>
+
+<dialog id="whyDlg" aria-labelledby="whyTitle">
+ <button class="x" type="button" aria-label="Close" data-close>×</button>
+ <div class="in">
+  <h2 id="whyTitle">Why is Role-Playing XP Scaled by Level?</h2>
+  <p>The reason for scaling role-playing experience (while combat or milestone experience is not) is twofold, representing both game mechanics and in-world logic.</p>
+  <h3>How it works</h3>
+  <ul>
+   <li>Characters at <b>Level 1</b> receive <b>10%</b> of the base XP listed for a category.</li>
+   <li>XP gradually increases, reaching <b>100%</b> of the base amount at <b>Level 10</b>.</li>
+   <li>For levels <b>11 through 20</b>, XP continues to scale up to a maximum of <b>200% (double)</b> the base amount at <b>Level 20</b>.</li>
+  </ul>
+  <p>These values were determined to help players earn approximately <b>10% to 20% of their total experience points for leveling up from role-playing</b>, rather than solely relying on combat encounters.</p>
+  <h3>The Game Mechanic Purpose</h3>
+  <p>From a game design perspective, scaling role-playing XP is crucial for <b>maintaining balance and consistent relevance</b> throughout your character's journey. At low levels, a fixed amount would be disproportionately powerful; at high levels, it would be negligible. This ensures RP XP always feels meaningful, much like how combat challenges inherently scale (you fight goblins at Level 1 and dragons at Level 20). The reward scales to relevance.</p>
+  <h3>The In-Game Thematic Explanation</h3>
+  <p>While the <b>role-playing acts themselves are constant</b> (meaning the same behavior in the same situation), the in-game reason for them yielding different XP based on level lies in your <b>character's evolving capacity to learn and absorb from experiences.</b> Imagine a young, inexperienced adventurer (Level 1) encountering a profound moral dilemma; their limited worldview and practical experience means they might only grasp a fraction of the lesson. As they gain levels, they accumulate wisdom, maturity, and a deeper understanding, allowing them to process and integrate new insights more profoundly. The XP, therefore, reflects not just the external event, but also the <b>internal transformation and growth</b> that comes with a character's increasing ability to <b>notice, absorb, embrace, and utilize</b> life's lessons over time.</p>
+  <h3>And combat or milestone XP?</h3>
+  <p>It is <b>not scaled</b>. The tracker splits it equally between the characters you tick, rounded down, exactly as you entered it.</p>
+  <button class="got" type="button" data-close>Got it!</button>
+ </div>
+</dialog>
+
+<script>
+// Pop-up for the full scaling explanation (also opens from a link to #why)
+const dlg = document.getElementById("whyDlg");
+document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => dlg.showModal()));
+dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+if (location.hash === "#why") { document.getElementById("scaling").scrollIntoView(); dlg.showModal(); }
+
+// Copy the install link
+document.getElementById("copy").addEventListener("click", async (e) => {
+  const t = document.getElementById("mf").textContent;
+  try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied!"; }
+  catch { getSelection().selectAllChildren(document.getElementById("mf")); e.target.textContent = "Press Ctrl+C"; }
+  setTimeout(() => (e.target.textContent = "Copy"), 2000);
+});
+
+// Show the live version from this site's own manifest (no outside calls)
+fetch("manifest.json", { cache: "no-store" }).then((r) => r.json()).then((m) => { if (m.version) document.getElementById("ver").textContent = m.version; }).catch(() => {});
+</script>
+</body>
+</html>
