@@ -77,3 +77,5 @@ body.topcard { background: transparent; }
 .top { margin: 0 4px; background: var(--parch); border: 3px solid var(--gold2); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 .tophead { background: var(--brown); color: #f3d27a; padding: 8px 12px; font-family: "IM Fell English SC", serif; font-size: 18px; }
 .topbody { padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4; }
+body.topcard { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+body.topcard #app { width: 100%; }
