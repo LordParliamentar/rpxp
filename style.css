@@ -1,0 +1,79 @@
+:root { --parch: #f8f4e3; --brown: #3e2723; --gold: #daa520; --gold2: #8b6b15; --red: #8b0000; --card: #fffaf0; --muted: #5d4037; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Lora, Georgia, serif; color: var(--brown); font-size: 14px; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+.fell { font-family: "IM Fell English SC", Georgia, serif; }
+.hidden { display: none !important; }
+
+/* panel */
+.panel { background: var(--parch); min-height: 100vh; display: flex; flex-direction: column; }
+.head { background: var(--brown); color: var(--parch); padding: 10px 12px; display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 5; }
+.head .title { flex: 1; min-width: 0; }
+.head h1 { margin: 0; font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 22px; line-height: 1; }
+.head .sub { font-size: 11px; color: #e8cf8a; margin-top: 3px; }
+.hbtn { background: transparent; color: var(--parch); border: 1px solid var(--gold); border-radius: 6px; min-height: 36px; padding: 0 10px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.hbtn:disabled { opacity: .45; cursor: default; }
+.body { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.sect { font-family: "IM Fell English SC", serif; font-size: 18px; margin: 4px 0 0; }
+.card { background: var(--card); border: 1px solid var(--gold); border-radius: 8px; padding: 9px 10px; }
+.card.ready { background: #fff4d6; border: 2px solid var(--gold); }
+.card.dead { background: #ddd5c4; opacity: .8; }
+.card.me { box-shadow: 0 0 0 2px var(--gold); }
+.row { display: flex; align-items: center; gap: 8px; }
+.grow { flex: 1; min-width: 0; }
+.name { font-family: "IM Fell English SC", serif; font-size: 19px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.small { font-size: 12px; color: var(--muted); }
+.tiny { font-size: 11px; color: var(--muted); }
+.bar { height: 6px; background: #eadfc2; border-radius: 3px; margin-top: 7px; overflow: hidden; }
+.bar > div { height: 6px; border-radius: 3px; background: var(--red); }
+.bar > div.gold { background: #b8860b; }
+.badge { background: var(--gold); color: var(--brown); border-radius: 12px; padding: 3px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 5px; display: inline-block; }
+.btn { border: 0; border-radius: 6px; min-height: 40px; padding: 0 12px; font-weight: 700; font-size: 13px; color: #fff; background: var(--red); }
+.btn.ghost { background: transparent; color: var(--brown); border: 1px solid var(--gold2); font-weight: 400; }
+.btn.dark { background: var(--brown); color: var(--parch); }
+.btn.green { background: #2e7d32; }
+.btn.purple { background: #4a148c; }
+.btn.black { background: #111; color: #e53935; border: 1px solid #5a0000; }
+.btn.goldb { background: var(--gold); color: var(--brown); }
+.btn.off { background: #e6dcc4; color: #8d7f6f; cursor: default; }
+.btn.sq { width: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.link { background: none; border: 0; color: var(--red); text-decoration: underline; font-size: 12px; padding: 4px; min-height: 28px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+.cat { display: flex; border-radius: 6px; overflow: hidden; }
+.cat .main { flex: 1; min-width: 0; background: transparent; color: #fff; border: 0; padding: 0 8px 0 10px; min-height: 42px; display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 13px; }
+.cat .main:hover, .cat .arrow:hover { filter: brightness(1.35); }
+.cat .arrow { width: 28px; background: rgba(0,0,0,.25); color: #fff; border: 0; border-left: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; }
+.reasons { margin-top: 8px; background: var(--parch); border: 1px solid var(--gold); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.reasons .r { text-align: left; background: var(--card); border: 1px solid var(--gold); border-radius: 6px; padding: 6px 10px; min-height: 36px; font-size: 13px; }
+.reasons .r:hover { background: #fff4d6; }
+.sep { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #b8a27a; }
+.confirm { margin-top: 8px; border-radius: 6px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.confirm.lv { background: var(--brown); color: #f3d27a; }
+.confirm.dth { background: #111; color: #e53935; }
+input.in, select.in, textarea.in { min-height: 38px; border: 1px solid var(--gold); background: var(--parch); border-radius: 6px; padding: 0 8px; min-width: 0; }
+textarea.in { padding: 6px 8px; width: 100%; min-height: 70px; font-size: 12px; }
+.untracked { background: #fff4d6; border: 2px solid var(--gold); border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.foot { border-top: 2px solid var(--gold2); background: #efe4c6; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { display: flex; align-items: center; gap: 5px; font-size: 13px; background: var(--parch); border: 1px solid var(--gold); border-radius: 14px; padding: 3px 9px 3px 6px; cursor: pointer; }
+.chip input { accent-color: var(--gold2); width: 15px; height: 15px; margin: 0; }
+.status { background: var(--brown); color: #f3d27a; border-radius: 6px; padding: 7px 10px; font-size: 12px; text-align: center; }
+.set { display: flex; flex-direction: column; gap: 6px; }
+.set h2 { font-family: "IM Fell English SC", serif; font-weight: 400; font-size: 19px; margin: 6px 0 0; border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+.lvtable { max-height: 170px; overflow-y: auto; border: 1px solid var(--gold); border-radius: 6px; background: var(--card); }
+.lvtable div { display: flex; justify-content: space-between; padding: 4px 10px; font-size: 12px; border-bottom: 1px solid #f0e4c4; }
+.radio { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; }
+.radio input { accent-color: var(--red); width: 16px; height: 16px; margin: 0; }
+.slider { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+.slider input[type=range] { grid-column: 1 / -1; accent-color: var(--red); }
+.err { color: #b00020; font-size: 12px; }
+.ok { color: #2e7d32; font-size: 12px; }
+
+/* top-of-screen GM cards (join / level reached) */
+body.topcard { background: transparent; }
+.top { margin: 0 4px; background: var(--parch); border: 3px solid var(--gold2); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.tophead { background: var(--brown); color: #f3d27a; padding: 8px 12px; font-family: "IM Fell English SC", serif; font-size: 18px; }
+.topbody { padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4; }

@@ -1,0 +1,17 @@
+{
+  "name": "RPXP Tracker",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "author": "Lord Parliamentar",
+  "description": "Reward role-play with level-scaled XP, share combat and milestone XP, and give the whole table live totals, pop-ups and level-up fanfares.",
+  "homepage_url": "https://lordparliamentar.github.io/rpxp/",
+  "icon": "/rpxp/icon.svg",
+  "action": {
+    "title": "RPXP Tracker",
+    "icon": "/rpxp/icon.svg",
+    "popover": "/rpxp/index.html",
+    "height": 720,
+    "width": 420
+  },
+  "background_url": "/rpxp/background.html"
+}
