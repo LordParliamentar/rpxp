@@ -85,3 +85,5 @@ body.topcard #app { width: 100%; }
 .soundrow input[type=range] { min-width: 60px; }
 .evt { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid rgba(139,107,21,.35); }
 .testwho { background: #fff4d6; border: 1px solid var(--gold); border-radius: 6px; padding: 6px 10px; }
+.startpick { display: flex; flex-direction: column; gap: 4px; }
+.startpick select:disabled, .startpick input:disabled { opacity: .45; }
