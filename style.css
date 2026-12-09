@@ -96,6 +96,7 @@ body.topcard #app { width: 100%; }
 .tip[hidden] { display: none; }
 .tip b.t { display: block; font: 400 17px "IM Fell English SC", serif; color: #f3d27a; margin-bottom: 4px; }
 .tip p { margin: 0 0 6px; } .tip p:last-child { margin: 0; }
+.tip ul { margin: 0 0 6px; padding-left: 18px; } .tip li { margin: 1px 0; } .tip li::marker { color: #daa520; }
 .tip .ns { border-top: 1px dashed rgba(218,165,32,.6); padding-top: 6px; }
 .tip .tiplink { background: none; border: 0; padding: 0; color: #f3d27a; text-decoration: underline; font: inherit; cursor: pointer; }
 .tip .tiplink:hover { text-decoration: none; }

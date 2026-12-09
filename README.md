@@ -5,7 +5,7 @@
 RPXP Tracker is a free [Owlbear Rodeo](https://www.owlbear.rodeo/) extension for GMs. Award role-play XP in one click, share combat and milestone XP, and show everyone in the room live pop-ups, sounds and level-up fanfares. It's the Owlbear version of [Parliamentar's Role-playing XP Tracker](https://parliamentar.net/rpxp/).
 
 🌐 **Website:** https://lordparliamentar.github.io/rpxp/home.html
-📦 **Current version:** 0.2.0 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
+📦 **Current version:** 0.2.1 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
 
 ![The Level Up! fanfare shown over an Owlbear Rodeo scene](img/scene-levelup.jpg)
 
@@ -80,6 +80,7 @@ The version number appears in the GM panel's header, at the bottom of Settings, 
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.2.1 | 9 Dec 2026 | The info tip shows the 10% / 100% / 200% steps as an easy-to-read list. |
 | 0.2.0 | 9 Dec 2026 | ⓘ info tip and full explanation box; much smaller undo history (a typical party now uses about 2 KB of room storage); the extension's web address now shows the web page. |
 | 0.1.9 | 9 Dec 2026 | Death screen in capitals; the "sounds are off" notice closes itself once you choose. |
 | 0.1.8 | 9 Dec 2026 | Gold star icon in the extension list. |
