@@ -79,3 +79,8 @@ body.topcard { background: transparent; }
 .topbody { padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.4; }
 body.topcard { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
 body.topcard #app { width: 100%; }
+/* sounds */
+.soundask { border: 2px solid #daa520; background: #fff8dc; display: flex; flex-direction: column; gap: 8px; }
+.soundrow { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px dashed #8b6b15; border-radius: 6px; background: #fffaf0; }
+.soundrow input[type=range] { min-width: 60px; }
+.evt { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid rgba(139,107,21,.35); }
