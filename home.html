@@ -170,9 +170,17 @@ dialog .got{display:block;margin:20px auto 0;font:20px "IM Fell English SC",seri
  .wrap{padding:0 20px}
  dialog .in{padding:28px 22px 22px}
  dialog h2{font-size:26px;padding-right:20px}
- table.cats .reasons{display:none}
- table.cats{font-size:15px} table.cats th,table.cats td{padding:9px 8px}
+ /* phones: each category becomes a row of numbers with its reasons on a line underneath */
+ table.cats,table.cats thead,table.cats tbody{display:block}
+ table.cats{font-size:15px}
+ table.cats tr{display:grid;grid-template-columns:minmax(0,1fr) 28px 36px 42px 50px;column-gap:6px;align-items:center;padding:10px 12px;border-top:1px solid #ecdcb4}
+ table.cats thead tr{background:var(--brown);border-top:0}
+ table.cats th,table.cats td{padding:0;border:0}
+ table.cats th:last-child,table.cats tr>:nth-child(2){display:none} /* Base = the Lv 10 column, so it can go */
+ table.cats td:first-child{white-space:normal;display:flex;align-items:center;min-width:0} table.cats .sw{flex:none}
+ table.cats td.reasons{grid-column:1/-1;padding-top:5px;font-size:14px;line-height:1.4}
 }
+@media (max-width:400px){ table.cats{font-size:14px} table.cats th{font-size:14px} table.cats tr{grid-template-columns:minmax(0,1fr) 22px 30px 36px 44px;column-gap:4px;padding:9px 8px} table.cats .sw{margin-right:6px} .tablewrap{margin:0 -8px} }
 @media (max-width:560px){ .shotbox{flex-direction:column;align-items:center} .panelshot,.panelshot.sm{width:82%} .hero h1{font-size:48px} }
 </style>
 </head>
