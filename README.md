@@ -5,7 +5,7 @@
 RPXP Tracker is a free [Owlbear Rodeo](https://www.owlbear.rodeo/) extension for GMs. Award role-play XP in one click, share combat and milestone XP, and show everyone in the room live pop-ups, sounds and level-up fanfares. It's the Owlbear version of [Parliamentar's Role-playing XP Tracker](https://parliamentar.net/rpxp/).
 
 🌐 **Website:** https://lordparliamentar.github.io/rpxp/home.html
-📦 **Current version:** 1.0.0 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
+📦 **Current version:** 1.0.1 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
 
 ![The Level Up! fanfare shown over an Owlbear Rodeo scene](img/scene-levelup.jpg)
 
@@ -42,7 +42,7 @@ Only the GM needs to do this.
 - **Pop-ups everyone sees:** role-play award, Victory, Level Up, Level Drain, death screen, Correction and a welcome card. They're see-through, queue one at a time and close by themselves.
 - **17 built-in sounds**, or a link to your own MP3/OGG/WAV, per event. Each pop-up has its own time on screen and can be silenced.
 - **Test** any pop-up on your own screen or on everyone's, with made-up names.
-- **Player panel:** the party's levels and XP, your own character outlined in gold, and how much XP until the next level. The GM can show the whole party or only each player's own character.
+- **Player panel:** the party's levels and XP, your own character outlined in gold, and how much XP until the next level. The GM can show the whole party or only each player's own character (then players also see only their own award pop-ups).
 - Volume and mute are set separately on each computer.
 - **ⓘ info tip** for GMs and players: hover or tap it to see why role-play XP is scaled (and that combat XP isn't). "Full explanation" opens a readable box in the middle of Owlbear.
 
@@ -80,6 +80,7 @@ The version number appears in the GM panel's header, at the bottom of Settings, 
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.0.1 | 14 Dec 2026 | "Only their own character" now covers pop-ups too: players see only their own awards, level-ups and corrections, and just their own line on Victory and Level Drain. Death screens still show for everyone. |
 | 1.0.0 | 14 Dec 2026 | First full release, after two live play-test sessions. Export can leave out your settings and sound links; Import can bring in everything or characters only. Settings sliders only move when you drag the red knob, so scrolling on a phone or tablet can't change your display times. |
 | 0.2.1 | 9 Dec 2026 | The info tip shows the 10% / 100% / 200% steps as an easy-to-read list. Fixed: with two Owlbear tabs open, Test (and pop-ups) could play the other tab's sound as well. |
 | 0.2.0 | 9 Dec 2026 | ⓘ info tip and full explanation box; much smaller undo history (a typical party now uses about 2 KB of room storage); the extension's web address now shows the web page. |
