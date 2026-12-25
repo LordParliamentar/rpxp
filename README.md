@@ -4,7 +4,7 @@
 
 RPXP Tracker is a free [Owlbear Rodeo](https://www.owlbear.rodeo/) extension for GMs. Award role-play XP in one click, share combat and milestone XP, and show everyone in the room live pop-ups, sounds and level-up fanfares. It's the Owlbear version of [Parliamentar's Role-playing XP Tracker](https://parliamentar.net/rpxp/).
 
-🌐 **Website:** https://lordparliamentar.github.io/rpxp/home.html
+🌐 **Website:** https://parliamentar.net/owlbear/rpxp/
 📦 **Current version:** 1.1.0 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
 
 ![The Level Up! fanfare shown over an Owlbear Rodeo scene](img/scene-levelup.jpg)
@@ -64,7 +64,7 @@ A fixed award would be huge at level 1 and barely noticed at level 20, so scalin
 | Major | 500 | 50 | 250 | 500 | 1,000 |
 | Pivotal | 750 | 75 | 375 | 750 | 1,500 |
 
-The full explanation is on the [website](https://lordparliamentar.github.io/rpxp/home.html#why).
+The full explanation is on the [website](https://parliamentar.net/owlbear/rpxp/#why).
 
 ## Privacy
 
