@@ -5,7 +5,7 @@
 RPXP Tracker is a free [Owlbear Rodeo](https://www.owlbear.rodeo/) extension for GMs. Award role-play XP in one click, share combat and milestone XP, and show everyone in the room live pop-ups, sounds and level-up fanfares. It's the Owlbear version of [Parliamentar's Role-playing XP Tracker](https://parliamentar.net/rpxp/).
 
 🌐 **Website:** https://lordparliamentar.github.io/rpxp/home.html
-📦 **Current version:** 1.0.1 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
+📦 **Current version:** 1.1.0 · [release notes](https://github.com/LordParliamentar/rpxp/releases)
 
 ![The Level Up! fanfare shown over an Owlbear Rodeo scene](img/scene-levelup.jpg)
 
@@ -35,7 +35,7 @@ Only the GM needs to do this.
 - **Undo** up to ten changes. Players get a small Correction card if they saw the original.
 - **Quiet edits:** set an exact XP total or rename without any pop-up.
 - **Players are added from who's in the room**, not from tokens. New players trigger a small "add them?" card; returning players are recognised automatically. Each character can start at a level or an exact XP total.
-- **Level tables:** D&D 5th edition (2014 & 2024), 4th edition, 3.5 / 3rd edition, or your own custom table.
+- **Level tables:** D&D 5th edition (2014 & 2024), 4th edition, 3.5 / 3rd edition, your own custom table, or **None**: levels never change by themselves, you set each character's level by hand, and role-play awards still scale by that level.
 - **Export and import**, to back up or move to another room. Export can include your settings and sound links or leave them out (to share just the characters); Import can bring in everything or only the characters, keeping the room's own settings.
 
 ### For the table
@@ -80,6 +80,7 @@ The version number appears in the GM panel's header, at the bottom of Settings, 
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.1.0 | 24 Dec 2026 | New level-table choice **"None: I set each level myself"**. XP just counts up, levels only change when you change them (in the Add form or with a character's pencil), and role-play awards still scale by the level you set. No "Ready" badge or level-up pop-up. |
 | 1.0.1 | 14 Dec 2026 | "Only their own XP and level" now covers pop-ups too: everyone still sees every pop-up, but another player's role-play award hides the amount, their level-up hides the new level, and corrections show numbers only for your own character. Victory and Level Drain shares show as usual. |
 | 1.0.0 | 14 Dec 2026 | First full release, after two live play-test sessions. Export can leave out your settings and sound links; Import can bring in everything or characters only. Settings sliders only move when you drag the red knob, so scrolling on a phone or tablet can't change your display times. |
 | 0.2.1 | 9 Dec 2026 | The info tip shows the 10% / 100% / 200% steps as an easy-to-read list. Fixed: with two Owlbear tabs open, Test (and pop-ups) could play the other tab's sound as well. |
